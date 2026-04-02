@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Domolec – Électricien à Meximieux | Domotique & Dépannage Ain (01)</title>
+  <meta name="description" content="Domolec, votre électricien de confiance à Meximieux (01800). Électricité générale, domotique, rénovation, bornes de recharge, dépannage urgent dans l'Ain. Devis gratuit." />
+  <meta name="keywords" content="Électricien Meximieux, Dépannage électrique Ain, Installation domotique 01, électricien Ambérieu, borne recharge Ain, rénovation électrique Meximieux" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --electric-blue: #0047FF;
+      --electric-glow: #3B82F6;
+      --warm-gold: #F59E0B;
+      --dark-base: #0A0E1A;
+      --dark-card: #111827;
+      --dark-border: #1E2A3A;
+      --text-main: #F0F4FF;
+      --text-muted: #8FA3C0;
+      --accent-line: #0047FF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--dark-base);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, nav, .syne { font-family: 'Syne', sans-serif; }
+
+    /* === GRAIN OVERLAY === */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* === ANIMATED GRID BG === */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(0,71,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,71,255,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* === HEADER === */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(10, 14, 26, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--dark-border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--electric-blue);
+    }
+
+    nav a {
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text-main); }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--electric-blue);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-cta:hover {
+      background: #0037cc;
+      transform: translateY(-1px);
+    }
+
+    /* === HERO === */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,71,255,0.18) 0%, transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-corner {
+      position: absolute;
+      top: 80px; right: 0;
+      width: 45%;
+      height: calc(100% - 80px);
+      background: linear-gradient(135deg, rgba(0,71,255,0.06) 0%, transparent 60%);
+      border-left: 1px solid rgba(0,71,255,0.15);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,71,255,0.12);
+      border: 1px solid rgba(0,71,255,0.3);
+      border-radius: 100px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--electric-glow);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--electric-glow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 .highlight {
+      color: transparent;
+      background: linear-gradient(90deg, #0047FF, #38BDF8);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--dark-border);
+      color: var(--text-muted);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--electric-blue);
+      color: var(--text-main);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--dark-border);
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.03em;
+    }
+
+    .stat-num span { color: var(--electric-blue); }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+    }
+
+    /* === SECTIONS === */
+    section { padding: 100px 24px; }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-eyebrow {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--electric-blue);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--electric-blue);
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    /* === SERVICES === */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1px;
+      background: var(--dark-border);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 60px;
+    }
+
+    .service-card {
+      background: var(--dark-card);
+      padding: 36px 32px;
+      position: relative;
+      transition: background 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      background: #141e30;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--electric-blue);
+      transition: width 0.35s ease;
+    }
+
+    .service-card:hover::after { width: 100%; }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      background: rgba(0,71,255,0.1);
+      border: 1px solid rgba(0,71,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 16px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--electric-blue);
+      font-family: 'Syne', sans-serif;
+    }
+
+    /* === REVIEWS === */
+    #avis { background: var(--dark-card); }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .review-card {
+      background: var(--dark-base);
+      border: 1px solid var(--dark-border);
+      border-radius: 12px;
+      padding: 30px 28px;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .review-card:hover {
+      border-color: rgba(0,71,255,0.4);
+      transform: translateY(-4px);
+    }
+
+    .stars {
+      color: var(--warm-gold);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: 16px;
+    }
+
+    .review-text {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      font-weight: 300;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0047FF, #38BDF8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .review-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .review-city {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .review-quote {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 3rem;
+      color: rgba(0,71,255,0.15);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* === WHY US === */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .why-list { display: flex; flex-direction: column; gap: 24px; }
+
+    .why-item {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--electric-blue);
+      letter-spacing: 0.08em;
+      padding-top: 3px;
+      flex-shrink: 0;
+      width: 24px;
+    }
+
+    .why-item h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .why-item p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .why-visual {
+      background: var(--dark-card);
+      border: 1px solid var(--dark-border);
+      border-radius: 16px;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .cert-badge {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: rgba(0,71,255,0.06);
+      border: 1px solid rgba(0,71,255,0.15);
+      border-radius: 10px;
+    }
+
+    .cert-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .cert-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .cert-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* === CTA BAND === */
+    .cta-band {
+      background: linear-gradient(135deg, #001aab 0%, #0047FF 50%, #0066cc 100%);
+      padding: 80px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .cta-band p {
+      font-size: 1.05rem;
+      opacity: 0.8;
+      font-weight: 300;
+      margin-bottom: 36px;
+      max-width: 500px;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      color: var(--electric-blue);
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 4px;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+    }
+
+    .cta-phone {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,0.8);
+      font-family: 'Syne', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: color 0.2s;
+    }
+
+    .cta-phone:hover { color: #fff; }
+
+    /* === FOOTER === */
+    footer {
+      background: #060913;
+      border-top: 1px solid var(--dark-border);
+      padding: 60px 24px 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-top: 14px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .footer-col a, .footer-col p {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-bottom: 10px;
+      font-weight: 300;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: var(--text-main); }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      font-weight: 300;
+    }
+
+    .footer-contact-item span:first-child { flex-shrink: 0; font-size: 1rem; }
+
+    .footer-bottom {
+      border-top: 1px solid var(--dark-border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: gap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .zone-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+
+    .zone-tag {
+      font-size: 0.72rem;
+      background: rgba(0,71,255,0.08);
+      border: 1px solid rgba(0,71,255,0.2);
+      color: var(--electric-glow);
+      padding: 4px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* === HAMBURGER MOBILE === */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: 70px;
+      background: rgba(10,14,26,0.97);
+      backdrop-filter: blur(20px);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    /* === SCROLL REVEAL === */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 900px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      nav.desktop-nav { display: none; }
+      .mobile-menu-btn { display: block; }
+      .header-cta-desktop { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- ============================
+       HEADER
+  ============================= -->
+  <header>
+    <div class="header-inner">
+      <a href="#accueil" class="logo">Domo<span>lec</span></a>
+
+      <nav class="desktop-nav" style="display: flex; gap: 32px;">
+        <a href="#accueil">Accueil</a>
+        <a href="#services">Services</a>
+        <a href="#realisations">Réalisations</a>
+        <a href="#avis">Avis</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#contact" class="btn-cta header-cta-desktop">
+        ⚡ Devis gratuit
+      </a>
+
+      <button class="mobile-menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#accueil" onclick="toggleMenu()">Accueil</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#realisations" onclick="toggleMenu()">Réalisations</a>
+    <a href="#avis" onclick="toggleMenu()">Avis</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+    <a href="#contact" class="btn-cta" onclick="toggleMenu()">Devis gratuit</a>
+  </div>
+
+
+  <!-- ============================
+       HERO
+  ============================= -->
+  <section id="accueil" class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-corner"></div>
+
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Artisan électricien certifié — Meximieux &amp; Plaine de l'Ain
+      </div>
+
+      <h1>
+        Votre électricien<br />
+        de confiance à<br />
+        <span class="highlight">Meximieux</span>.
+      </h1>
+
+      <p class="hero-sub">
+        Électricité générale, domotique, rénovation, bornes de recharge et dépannage urgent.
+        Un artisan de proximité, réactif et certifié, au service des particuliers et professionnels de l'Ain.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-cta" style="font-size: 0.92rem; padding: 14px 28px;">
+          ⚡ Demander un devis gratuit
+        </a>
+        <a href="tel:+33XXXXXXXXX" class="btn-outline">
+          📞 Appel urgence
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">10<span>+</span></div>
+          <div class="stat-label">Années d'expérience</div>
+        </div>
+        <div>
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-label">Chantiers réalisés</div>
+        </div>
+        <div>
+          <div class="stat-num">24<span>h</span></div>
+          <div class="stat-label">Réactivité garantie</div>
+        </div>
+        <div>
+          <div class="stat-num">5<span>★</span></div>
+          <div class="stat-label">Avis clients</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       SERVICES
+  ============================= -->
+  <section id="services">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Nos expertises</div>
+        <h2 class="section-title">Des solutions électriques<br />complètes &amp; sur-mesure</h2>
+        <p class="section-sub">
+          De la simple mise aux normes à l'installation domotique la plus avancée,
+          Domolec accompagne chaque projet avec rigueur et pédagogie.
+        </p>
+      </div>
+
+      <div class="services-grid reveal">
+
+        <div class="service-card">
+          <div class="service-icon">⚡</div>
+          <h3>Électricité Générale</h3>
+          <p>Tableaux électriques, câblage, prises, éclairage, mise aux normes NFC 15-100. Que ce soit pour une construction neuve ou une rénovation, chaque installation est réalisée dans les règles de l'art.</p>
+          <span class="service-tag">→ Particuliers &amp; Pro</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🏠</div>
+          <h3>Domotique &amp; Maison Connectée</h3>
+          <p>Volets roulants motorisés, éclairage intelligent, alarmes, pilotage via smartphone. Transformez votre intérieur en maison intelligente avec les solutions les plus performantes du marché.</p>
+          <span class="service-tag">→ Installation &amp; Configuration</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔧</div>
+          <h3>Rénovation Électrique</h3>
+          <p>Diagnostic de votre installation existante, remise aux normes, extension de réseau. Un audit complet pour sécuriser votre logement et anticiper vos usages futurs.</p>
+          <span class="service-tag">→ Diagnostic gratuit inclus</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🌡️</div>
+          <h3>Chauffage Électrique</h3>
+          <p>Installation de radiateurs à inertie, plancher chauffant électrique, chauffe-eau thermodynamique. Des solutions de confort thermique économiques et durables pour votre habitat.</p>
+          <span class="service-tag">→ Efficacité énergétique</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🔌</div>
+          <h3>Borne de Recharge IRVE</h3>
+          <p>Installation de bornes de recharge pour véhicules électriques à domicile ou en entreprise. Certifié IRVE, Domolec vous accompagne de l'étude à la mise en service avec les aides disponibles.</p>
+          <span class="service-tag">→ Certification IRVE</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">🚨</div>
+          <h3>Dépannage Urgent</h3>
+          <p>Panne de courant, disjoncteur qui saute, court-circuit ? Domolec intervient en urgence dans les 24 à 48h sur Meximieux et toute la Plaine de l'Ain. Pas de stress, on s'occupe de tout.</p>
+          <span class="service-tag">→ Intervention sous 24–48h</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       RÉALISATIONS (placeholder)
+  ============================= -->
+  <section id="realisations" style="padding-top: 0;">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Nos réalisations</div>
+        <h2 class="section-title">Chantiers récents<br />autour de Meximieux</h2>
+        <p class="section-sub">
+          Chaque chantier est réalisé avec le même soin, que ce soit pour une villa à Pérouges,
+          un appartement à Ambérieu-en-Bugey ou un commerce à Montluel.
+        </p>
+      </div>
+
+      <!-- Placeholder réalisations -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 48px;">
+        <div class="reveal" style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 12px; overflow: hidden;">
+          <div style="height: 180px; background: linear-gradient(135deg, #0A1628, #001080); display: flex; align-items: center; justify-content: center; font-size: 3rem;">⚡</div>
+          <div style="padding: 20px 22px;">
+            <div style="font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 6px;">Rénovation complète – Meximieux</div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); font-weight: 300;">Tableau électrique, mise aux normes NFC 15-100, installation VMC — maison individuelle 120 m².</p>
+          </div>
+        </div>
+        <div class="reveal" style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 12px; overflow: hidden;">
+          <div style="height: 180px; background: linear-gradient(135deg, #0A1628, #002a5e); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🏠</div>
+          <div style="padding: 20px 22px;">
+            <div style="font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 6px;">Domotique – Ambérieu-en-Bugey</div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); font-weight: 300;">Installation domotique complète : éclairage connecté, volets, thermostat intelligent et alarme.</p>
+          </div>
+        </div>
+        <div class="reveal" style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 12px; overflow: hidden;">
+          <div style="height: 180px; background: linear-gradient(135deg, #0A1628, #003366); display: flex; align-items: center; justify-content: center; font-size: 3rem;">🔌</div>
+          <div style="padding: 20px 22px;">
+            <div style="font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 6px;">Borne IRVE – Local commercial Montluel</div>
+            <p style="font-size: 0.84rem; color: var(--text-muted); font-weight: 300;">4 bornes de recharge rapide pour flotte d'entreprise, avec raccordement ERDF et certification IRVE.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       AVIS CLIENTS
+  ============================= -->
+  <section id="avis">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Avis clients</div>
+        <h2 class="section-title">Ils nous font confiance<br />dans la Plaine de l'Ain</h2>
+        <p class="section-sub">
+          La satisfaction de nos clients est notre meilleure référence.
+          Voici ce qu'ils disent de Domolec.
+        </p>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Intervention rapide après une panne électrique totale un vendredi soir. Très professionnel, chantier propre, et surtout une explication claire du problème. Je recommande sans hésiter !</p>
+          <div class="review-author">
+            <div class="review-avatar">JP</div>
+            <div>
+              <div class="review-name">Jean-Pierre M.</div>
+              <div class="review-city">Meximieux (01800)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Domolec a installé notre système domotique complet. Conseils excellents, prise en main très pédagogique. On commande tout depuis notre téléphone, c'est magique. Merci pour la qualité du travail.</p>
+          <div class="review-author">
+            <div class="review-avatar">SL</div>
+            <div>
+              <div class="review-name">Sophie &amp; Luc D.</div>
+              <div class="review-city">Ambérieu-en-Bugey (01500)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Rénovation électrique complète de notre maison ancienne. Devis clair, respect du budget et des délais. L'installateur a pris soin de limiter les saignées et a tout remis en état. Top !</p>
+          <div class="review-author">
+            <div class="review-avatar">MF</div>
+            <div>
+              <div class="review-name">Marie-France T.</div>
+              <div class="review-city">Pérouges (01800)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Installation de ma borne de recharge pour voiture électrique. Domolec a géré toutes les démarches, y compris la prime ADVENIR. Travail rapide et soigné, je suis ravie du résultat.</p>
+          <div class="review-author">
+            <div class="review-avatar">CB</div>
+            <div>
+              <div class="review-name">Claire B.</div>
+              <div class="review-city">Montluel (01120)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">Artisan sérieux et ponctuel. Il a su diagnostiquer en quelques minutes un problème que j'avais depuis des mois. Tarif honnête et facture détaillée. C'est mon électricien attitré désormais.</p>
+          <div class="review-author">
+            <div class="review-avatar">RV</div>
+            <div>
+              <div class="review-name">Romain V.</div>
+              <div class="review-city">Saint-Maurice-de-Rémens (01500)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card reveal">
+          <span class="review-quote">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">J'ai fait appel à Domolec pour l'installation du chauffage électrique de notre nouvelle construction. Excellent travail, pose soignée des câbles chauffants. On reviendra pour la domotique !</p>
+          <div class="review-author">
+            <div class="review-avatar">AC</div>
+            <div>
+              <div class="review-name">Antoine &amp; Céline P.</div>
+              <div class="review-city">Chazey-sur-Ain (01150)</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       POURQUOI NOUS CHOISIR
+  ============================= -->
+  <section id="pourquoi" style="padding-top: 0;">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Nos engagements</div>
+        <h2 class="section-title">Pourquoi choisir<br />Domolec ?</h2>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-list reveal">
+
+          <div class="why-item">
+            <span class="why-num">01</span>
+            <div>
+              <h4>Artisan de proximité, ancré dans l'Ain</h4>
+              <p>Basé à Meximieux, Domolec intervient dans un rayon de 30 km. Vous appelez un voisin qui connaît votre secteur, pas un centre d'appels national. La proximité, c'est aussi la disponibilité et la confiance.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <span class="why-num">02</span>
+            <div>
+              <h4>Réactivité 24h / 48h garantie</h4>
+              <p>Une urgence électrique ne s'annonce pas. C'est pourquoi Domolec s'engage à intervenir dans les 24 à 48 heures sur simple appel. Pour les pannes critiques, une ligne d'urgence est disponible.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <span class="why-num">03</span>
+            <div>
+              <h4>Conformité aux normes NFC 15-100</h4>
+              <p>Toutes les installations sont réalisées selon la norme en vigueur. Vous bénéficiez d'une attestation de conformité pour vos démarches d'assurance et en cas de revente de votre bien.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <span class="why-num">04</span>
+            <div>
+              <h4>Conseil personnalisé &amp; devis transparent</h4>
+              <p>Avant chaque chantier, Domolec réalise une étude gratuite de vos besoins. Le devis est détaillé, sans surprise. Vous savez exactement ce qui sera fait et pour quel budget.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <span class="why-num">05</span>
+            <div>
+              <h4>Chantier propre &amp; respect de votre intérieur</h4>
+              <p>Bâches de protection, aspirateur de chantier, remise en état des surfaces après intervention. Votre maison est respectée comme si c'était la nôtre. La propreté fait partie du travail bien fait.</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="why-visual reveal">
+          <div style="font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; margin-bottom: 8px;">Certifications &amp; Garanties</div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 300; margin-bottom: 24px;">Des gage de sérieux pour votre tranquillité d'esprit.</p>
+
+          <div class="cert-badge">
+            <span class="cert-icon">📋</span>
+            <div>
+              <div class="cert-title">Norme NFC 15-100</div>
+              <div class="cert-desc">Toutes installations conformes aux normes électriques françaises en vigueur.</div>
+            </div>
+          </div>
+
+          <div class="cert-badge">
+            <span class="cert-icon">🔌</span>
+            <div>
+              <div class="cert-title">Certification IRVE</div>
+              <div class="cert-desc">Qualifié pour l'installation de bornes de recharge pour véhicules électriques.</div>
+            </div>
+          </div>
+
+          <div class="cert-badge">
+            <span class="cert-icon">🛡️</span>
+            <div>
+              <div class="cert-title">Assurance Décennale</div>
+              <div class="cert-desc">Couverture décennale sur tous les travaux réalisés. Votre investissement est protégé.</div>
+            </div>
+          </div>
+
+          <div class="cert-badge">
+            <span class="cert-icon">💬</span>
+            <div>
+              <div class="cert-title">Devis Gratuit Sous 48h</div>
+              <div class="cert-desc">Étude personnalisée et devis détaillé sans engagement, en moins de 2 jours ouvrés.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       CTA BAND
+  ============================= -->
+  <div class="cta-band">
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="reveal" style="text-align: center;">
+        <h2>Votre projet électrique à Meximieux ?<br />Parlons-en.</h2>
+        <p style="margin: 0 auto 36px;">
+          Devis gratuit sous 48h. Conseil personnalisé. Intervention rapide dans tout le département de l'Ain.
+        </p>
+        <a href="#contact" class="btn-white">
+          ⚡ Demander un devis gratuit
+        </a>
+        <br />
+        <a href="tel:+33XXXXXXXXX" class="cta-phone">
+          📞 Appel direct — urgence disponible
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ============================
+       CONTACT / FORMULAIRE
+  ============================= -->
+  <section id="contact">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Demandez votre<br />devis gratuit</h2>
+        <p class="section-sub">
+          Remplissez le formulaire ci-dessous ou appelez directement. Domolec vous répond sous 24h.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 60px; align-items: start;" class="reveal">
+
+        <!-- Form -->
+        <div>
+          <form onsubmit="handleSubmit(event)" style="display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Prénom *</label>
+                <input type="text" required placeholder="Jean" style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--electric-blue)'" onblur="this.style.borderColor='var(--dark-border)'" />
+              </div>
+              <div>
+                <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Nom *</label>
+                <input type="text" required placeholder="Dupont" style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--electric-blue)'" onblur="this.style.borderColor='var(--dark-border)'" />
+              </div>
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Email *</label>
+              <input type="email" required placeholder="jean.dupont@email.com" style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--electric-blue)'" onblur="this.style.borderColor='var(--dark-border)'" />
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Téléphone</label>
+              <input type="tel" placeholder="06 XX XX XX XX" style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--electric-blue)'" onblur="this.style.borderColor='var(--dark-border)'" />
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Type de prestation</label>
+              <select style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-muted); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none;">
+                <option>Électricité générale</option>
+                <option>Domotique / Maison connectée</option>
+                <option>Rénovation électrique</option>
+                <option>Chauffage électrique</option>
+                <option>Borne de recharge IRVE</option>
+                <option>Dépannage urgent</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.78rem; font-weight: 600; font-family: 'Syne', sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); display: block; margin-bottom: 8px;">Votre message *</label>
+              <textarea required rows="4" placeholder="Décrivez votre projet ou votre panne en quelques mots..." style="width: 100%; background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 6px; padding: 12px 14px; color: var(--text-main); font-family: 'DM Sans', sans-serif; font-size: 0.92rem; outline: none; resize: vertical; transition: border-color 0.2s;" onfocus="this.style.borderColor='var(--electric-blue)'" onblur="this.style.borderColor='var(--dark-border)'"></textarea>
+            </div>
+            <button type="submit" class="btn-cta" style="width: 100%; justify-content: center; font-size: 0.95rem; padding: 14px;">
+              ⚡ Envoyer ma demande de devis
+            </button>
+          </form>
+          <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; text-align: center;">Réponse garantie sous 24h ouvrés — Devis entièrement gratuit et sans engagement</p>
+        </div>
+
+        <!-- Coordonnées -->
+        <div style="display: flex; flex-direction: column; gap: 28px;">
+          <div style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 12px; padding: 28px;">
+            <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 20px;">Coordonnées</h4>
+            <div class="footer-contact-item"><span>📍</span><span>Meximieux, 01800 — Ain (01), Auvergne-Rhône-Alpes</span></div>
+            <div class="footer-contact-item"><span>📞</span><span><a href="tel:+33XXXXXXXXX" style="color: var(--text-muted); text-decoration: none;">+33 (0)X XX XX XX XX</a></span></div>
+            <div class="footer-contact-item"><span>✉️</span><span><a href="mailto:contact@domolec.fr" style="color: var(--text-muted); text-decoration: none;">contact@domolec.fr</a></span></div>
+            <div class="footer-contact-item"><span>🕐</span><span>Lun–Ven : 8h–18h / Urgences 7j/7</span></div>
+          </div>
+
+          <div style="background: var(--dark-card); border: 1px solid var(--dark-border); border-radius: 12px; padding: 28px;">
+            <h4 style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 14px;">Zone d'intervention</h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 300; margin-bottom: 14px;">Domolec intervient dans un rayon de 30 km autour de Meximieux :</p>
+            <div class="zone-tags">
+              <span class="zone-tag">Meximieux</span>
+              <span class="zone-tag">Ambérieu-en-Bugey</span>
+              <span class="zone-tag">Montluel</span>
+              <span class="zone-tag">Pérouges</span>
+              <span class="zone-tag">Saint-Maurice-de-Rémens</span>
+              <span class="zone-tag">Chazey-sur-Ain</span>
+              <span class="zone-tag">Loyettes</span>
+              <span class="zone-tag">Lagnieu</span>
+              <span class="zone-tag">Bourg-en-Bresse</span>
+              <span class="zone-tag">Villebois</span>
+              <span class="zone-tag">Plaine de l'Ain</span>
+            </div>
+          </div>
+
+          <div style="background: linear-gradient(135deg, rgba(0,71,255,0.1), rgba(0,71,255,0.04)); border: 1px solid rgba(0,71,255,0.25); border-radius: 12px; padding: 24px; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🚨</div>
+            <div style="font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 6px;">Urgence électrique ?</div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); font-weight: 300; margin-bottom: 16px;">Panne totale, court-circuit, tableau en feu ? N'attendez pas.</p>
+            <a href="tel:+33XXXXXXXXX" class="btn-cta" style="width: 100%; justify-content: center;">📞 Appeler maintenant</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================
+       FOOTER
+  ============================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <a href="#accueil" class="logo">Domo<span>lec</span></a>
+          <p>Votre artisan électricien de proximité à Meximieux et dans toute la Plaine de l'Ain. Électricité générale, domotique, rénovation et dépannage urgent depuis plus de 10 ans.</p>
+          <div class="zone-tags" style="margin-top: 18px;">
+            <span class="zone-tag">NFC 15-100</span>
+            <span class="zone-tag">Certifié IRVE</span>
+            <span class="zone-tag">Décennal assuré</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Services</h4>
+          <a href="#services">Électricité générale</a>
+          <a href="#services">Domotique</a>
+          <a href="#services">Rénovation électrique</a>
+          <a href="#services">Chauffage électrique</a>
+          <a href="#services">Borne de recharge</a>
+          <a href="#services">Dépannage urgent</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <a href="#accueil">Accueil</a>
+          <a href="#services">Nos services</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#avis">Avis clients</a>
+          <a href="#contact">Devis gratuit</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><span>📍</span><span>Meximieux (01800), Ain</span></div>
+          <div class="footer-contact-item"><span>📞</span><span>+33 (0)X XX XX XX XX</span></div>
+          <div class="footer-contact-item"><span>✉️</span><span>contact@domolec.fr</span></div>
+          <div class="footer-contact-item"><span>🕐</span><span>Lun–Ven 8h–18h<br />Urgences 7j/7</span></div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 Domolec — Électricien à Meximieux, Ain (01). Tous droits réservés.</p>
+        <p style="font-size: 0.75rem; color: #3d5470;">
+          Mentions légales · Politique de confidentialité · <span style="color: var(--electric-blue);">Électricien Meximieux</span> · Dépannage électrique Ain · Installation domotique 01
+        </p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================
+       JS
+  ============================= -->
+  <script>
+    // === SCROLL REVEAL ===
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, 80);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => observer.observe(el));
+
+    // === MOBILE MENU ===
+    function toggleMenu() {
+      const nav = document.getElementById('mobileNav');
+      nav.classList.toggle('open');
+    }
+
+    // === FORM SUBMIT ===
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.textContent = '✓ Demande envoyée ! Nous vous contactons sous 24h.';
+      btn.style.background = '#16a34a';
+      btn.disabled = true;
+    }
+
+    // === SMOOTH HEADER ON SCROLL ===
+    let lastY = 0;
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      const y = window.scrollY;
+      if (y > 80) {
+        header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.4)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+      lastY = y;
+    });
+  </script>
+
+</body>
+</html>
